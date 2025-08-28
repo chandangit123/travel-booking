@@ -1,0 +1,11 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+<h3>Book: {{ travel.get_type_display }} {{ travel.source }} → {{ travel.destination }}</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <p>Total (per seat): <strong>{{ travel.price }}</strong></p>
+  <button class="btn btn-success">Confirm Booking</button>
+  <a href="{% url 'booking:travel_detail' travel.pk %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'booking/base.html' %}
+{% block title %}Available Travels{% endblock %}
+{% block content %}
+<h2>Available Travels</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3"><input name="q" class="form-control" placeholder="search source/destination" value="{{ filters.q }}"></div>
+  <div class="col-md-2">
+    <select name="type" class="form-select">
+      <option value="">All Types</option>
+      <option value="FLIGHT" {% if filters.type == 'FLIGHT' %}selected{% endif %}>Flight</option>
+      <option value="TRAIN" {% if filters.type == 'TRAIN' %}selected{% endif %}>Train</option>
+      <option value="BUS" {% if filters.type == 'BUS' %}selected{% endif %}>Bus</option>
+    </select>
+  </div>
+  <div class="col-md-2"><input name="source" class="form-control" placeholder="Source" value="{{ filters.source }}"></div>
+  <div class="col-md-2"><input name="destination" class="form-control" placeholder="Destination" value="{{ filters.destination }}"></div>
+  <div class="col-md-2"><input name="date" type="date" class="form-control" value="{{ filters.date }}"></div>
+  <div class="col-md-1"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+
+<table class="table table-hover">
+  <thead><tr><th>Type</th><th>Source</th><th>Destination</th><th>Date/Time</th><th>Price</th><th>Seats</th><th></th></tr></thead>
+  <tbody>
+    {% for t in travels %}
+      <tr>
+        <td>{{ t.get_type_display }}</td>
+        <td>{{ t.source }}</td>
+        <td>{{ t.destination }}</td>
+        <td>{{ t.datetime|date:"D, d M Y H:i" }}</td>
+        <td>{{ t.price }}</td>
+        <td>{{ t.available_seats }}</td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{% url 'booking:travel_detail' t.pk %}">View</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No travel options found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

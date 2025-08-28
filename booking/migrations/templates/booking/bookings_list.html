@@ -1,0 +1,28 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+<h3>My Bookings</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Travel</th><th>Seats</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td>{{ b.booking_id }}</td>
+      <td>{{ b.travel_option }}</td>
+      <td>{{ b.num_seats }}</td>
+      <td>{{ b.total_price }}</td>
+      <td>{{ b.get_status_display }}</td>
+      <td>{{ b.booking_date|date:"d M Y H:i" }}</td>
+      <td>
+        {% if b.status != 'CANCELLED' %}
+          <a href="{% url 'booking:cancel_booking' b.pk %}" class="btn btn-sm btn-danger">Cancel</a>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No bookings yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
